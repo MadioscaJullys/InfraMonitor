@@ -1,13 +1,7 @@
-# InfraMonitorTCC
-
-Project README (minimal).
-
 Requirements
-- Python >= 3.13
-- Pydantic 2.x (the project uses Pydantic v2 and `pydantic-settings` for BaseSettings)
-- Poetry for dependency management (optional)
-
-Quick start
+- Python 3.13
+- Pydantic v2
+- Poetry for dependency management
 
 1. Install dependencies with Poetry:
 
@@ -30,17 +24,3 @@ ACCESS_TOKEN_EXPIRE_MINUTES=60
 ```powershell
 poetry run uvicorn main:app --reload
 ```
-
-Tests
-
-Run the test suite with:
-
-```powershell
-poetry run pytest -q
-```
-
-Notes
-- This project has been migrated to Pydantic v2. All models use `model_config` / `ConfigDict` and expect `pydantic-settings` for settings.
-- SQLAlchemy imports are aligned with SQLAlchemy 2.0 recommendations.
-
-Replace this README with more detailed documentation as needed.
