@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>InfraMonitor - Login</title>
+
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #4b5e92, #516079);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center">
+
+  <div class="w-full max-w-md bg-white/90 backdrop-blur p-8 rounded-2xl shadow-xl">
+    
+    <h1 class="text-3xl font-bold text-center mb-6 text-gray-800">
+      InfraMonitor
+    </h1>
+    <p class="text-center mb-4 text-gray-600 text-sm">
+      Acesse com suas credenciais
+    </p>
+
+    <form id="loginForm" class="space-y-4">
+
+      <div>
+        <label class="block text-sm font-medium">Email</label>
+        <input
+          id="email"
+          type="email"
+          required
+          class="mt-1 w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium">Senha</label>
+        <input
+          id="password"
+          type="password"
+          required
+          class="mt-1 w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+        />
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-blue-600 text-white py-2 rounded-lg text-lg hover:bg-blue-700 transition"
+      >
+        Entrar
+      </button>
+
+      <p id="error" class="text-red-600 text-sm mt-2 hidden text-center"></p>
+    </form>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value;
+      const senha = document.getElementById('password').value;
+
+      try {
+        await authLogin(email, senha);
+        window.location.href = 'dashboard.html';
+      } catch (err) {
+        const el = document.getElementById('error');
+        el.innerText = err.message || "Erro ao realizar login";
+        el.classList.remove('hidden');
+      }
+    });
+  </script>
+
+</body>
+</html>

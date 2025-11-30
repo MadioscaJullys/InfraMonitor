@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InfraMonitor - Logs</title>
+
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .sidebar a.active {
+      background: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .sidebar { position: fixed; top: 0; left: 0; bottom: 0; z-index: 30; }
+    .main-content { margin-left: 16rem; }
+    main { overflow-y: auto; }
+  </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar w-64 bg-white shadow-lg h-screen p-5 space-y-4">
+    <h1 class="text-2xl font-bold text-blue-700">InfraMonitor</h1>
+
+    <nav class="flex flex-col space-y-2 text-gray-700">
+      <a href="dashboard.html" class="py-2 px-3 rounded hover:bg-gray-200">Dashboard</a>
+      <a href="devices.html" class="py-2 px-3 rounded hover:bg-gray-200">Dispositivos</a>
+      <a href="alerts.html" class="py-2 px-3 rounded hover:bg-gray-200">Alertas</a>
+      <a href="logs.html" class="py-2 px-3 rounded active">Logs</a>
+      <a href="actions.html" class="py-2 px-3 rounded hover:bg-gray-200">Histórico de Ações</a>
+    </nav>
+
+    <button id="logoutBtn" 
+      class="mt-6 py-2 px-4 bg-red-600 text-white rounded hover:bg-red-700">
+      Logout
+    </button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content flex-1 p-8">
+
+    <h2 class="text-3xl font-bold mb-6">Logs do Sistema</h2>
+
+    <div class="bg-white p-6 rounded-xl shadow">
+
+      <!-- TABLE -->
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b bg-gray-50 text-gray-600">
+            <th class="p-3">ID</th>
+            <th class="p-3">Categoria</th>
+            <th class="p-3">Mensagem</th>
+            <th class="p-3">Data/Hora</th>
+          </tr>
+        </thead>
+
+        <tbody id="logsTable" class="text-gray-700">
+          <!-- preenchido dinamicamente -->
+        </tbody>
+      </table>
+
+    </div>
+
+  </main>
+
+  <!-- SCRIPTS -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/logs.js"></script>
+
+  <script>
+    if (!isAuthenticated()) {
+      window.location.href = "index.html";
+    }
+
+    document.getElementById("logoutBtn").onclick = () => logout();
+
+    loadLogs();
+    
+      // Atualiza automaticamente a página a cada 60 segundos
+      setInterval(() => {
+        if (typeof loadLogs === 'function') { loadLogs(); return; }
+        location.reload();
+      }, 60000);
+  </script>
+
+</body>
+</html>
