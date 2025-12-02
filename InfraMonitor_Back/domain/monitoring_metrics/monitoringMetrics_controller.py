@@ -17,7 +17,6 @@ def create_metric(metric: monitoringMetrics_schema.MetricCreate, db: Session = D
 @router.get("/", response_model=list[monitoringMetrics_schema.MetricResponse])
 def list_metrics(db: Session = Depends(get_db)):
     metrics = monitoringMetrics_service.list_metrics(db)
-    # Ensure all returned datetimes are timezone-aware (UTC) so frontend parses correctly
     try:
         for m in metrics:
             if getattr(m, "data_hora", None) is not None and getattr(m.data_hora, "tzinfo", None) is None:
@@ -29,7 +28,6 @@ def list_metrics(db: Session = Depends(get_db)):
 @router.get("/device/{device_id}", response_model=list[monitoringMetrics_schema.MetricResponse])
 def list_metrics_by_device(device_id: int, db: Session = Depends(get_db)):
     metrics = monitoringMetrics_service.list_metrics_by_device(db, device_id)
-    # Ensure timezone-awareness for returned datetimes
     try:
         for m in metrics:
             if getattr(m, "data_hora", None) is not None and getattr(m.data_hora, "tzinfo", None) is None:

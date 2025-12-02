@@ -11,10 +11,6 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
-    # Use Pydantic v2 ConfigDict instead of class-based Config
-    # Resolve the .env file relative to this module so loading works
-    # even when the process CWD is the repository root.
-    # .env is located in the package root (InfraMonitor_Back/.env)
     model_config = ConfigDict(env_file=str(Path(__file__).resolve().parent.parent / ".env"))
 
 
@@ -25,7 +21,7 @@ def _load_settings() -> Settings:
     """
     try:
         return Settings()
-    except ValidationError as exc:  # pragma: no cover - runtime configuration error
+    except ValidationError as exc:
         msg_lines = ["Invalid environment configuration for Settings:"]
         try:
             errors = exc.errors()

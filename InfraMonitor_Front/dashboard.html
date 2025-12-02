@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>InfraMonitor - Dashboard</title>
 
-  <!-- TailwindCSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
@@ -14,7 +13,6 @@
       font-weight: 600;
     }
 
-    /* Fix sidebar to viewport and keep main content scrollable */
     .sidebar {
       position: fixed;
       top: 0;
@@ -24,10 +22,9 @@
     }
 
     .main-content {
-      margin-left: 16rem; /* match w-64 */
+      margin-left: 16rem;
     }
 
-    /* Ensure main scrolls if content overflows */
     main {
       overflow-y: auto;
     }
@@ -36,7 +33,6 @@
 
 <body class="bg-gray-100 min-h-screen flex">
 
-  <!-- SIDEBAR -->
   <aside class="sidebar w-64 bg-white shadow-lg h-screen p-5 space-y-4">
     <h1 class="text-2xl font-bold text-blue-700">InfraMonitor</h1>
 
@@ -54,12 +50,10 @@
     </button>
   </aside>
 
-  <!-- MAIN CONTENT -->
   <main class="main-content flex-1 p-8">
 
     <h2 class="text-3xl font-bold mb-6">Dashboard</h2>
 
-    <!-- CARDS -->
     <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
 
       <div class="bg-white p-6 rounded-xl shadow">
@@ -79,7 +73,6 @@
 
     </section>
 
-    <!-- ALERTS + LOGS -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
       <div class="bg-white p-6 rounded-xl shadow">
@@ -101,20 +94,16 @@
   <script src="js/dashboard.js"></script>
 
   <script>
-    // Proteger página
     if (!isAuthenticated()) {
       window.location.href = "index.html";
     }
 
-    // Botão logout
     document.getElementById("logoutBtn").addEventListener("click", () => {
       logout();
     });
 
-    // Carregar dados
     loadDashboard();
 
-    // Atualiza automaticamente a página a cada 60 segundos
     setInterval(() => {
       if (typeof loadDashboard === 'function') { loadDashboard(); return; }
       location.reload();

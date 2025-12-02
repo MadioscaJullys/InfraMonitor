@@ -1,4 +1,3 @@
-# core/monitor.py
 import asyncio
 import subprocess
 import re
@@ -22,10 +21,8 @@ async def ping_devices():
                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
                 )
                 out = result.stdout or ""
-                # Determine online/offline
                 if result.returncode == 0 or "TTL=" in out.upper():
                     status = "online"
-                    # try to parse latency in ms
                     m = re.search(r"time(?:=|<)\s*(\d+)", out, re.IGNORECASE)
                     if not m:
                         m = re.search(r"(\d+)ms", out, re.IGNORECASE)
@@ -37,7 +34,6 @@ async def ping_devices():
                 status = "offline"
                 latency_ms = 0.0
 
-            # cria registro de métrica com latência (valor em ms)
             try:
                 create_metric(db, {
                     "device_id": dev.id,
@@ -48,13 +44,10 @@ async def ping_devices():
             except Exception:
                 pass
 
-            # Determina estado atual booleano
             is_online = (status == "online")
 
-            # Gera logs/alertas apenas quando houver mudança de estado
             try:
                 if not is_online and dev.ativo:
-                    # passou a ficar offline
                     create_alert(db, {
                         "device_id": dev.id,
                         "tipo": "offline",
@@ -66,7 +59,6 @@ async def ping_devices():
                         "device_id": dev.id,
                     })
                 elif is_online and not dev.ativo:
-                    # voltou a ficar online
                     create_alert(db, {
                         "device_id": dev.id,
                         "tipo": "online",
@@ -78,17 +70,14 @@ async def ping_devices():
                         "device_id": dev.id,
                     })
                 else:
-                    # estado sem alterações: apenas log de rotina
                     create_log(db, {
                         "evento": f"Ping {dev.hostname}: {latency_ms} ms",
                         "tipo": "info",
                         "device_id": dev.id,
                     })
             except Exception:
-                # non-fatal: continue
                 pass
 
-            # Atualizar status atual no banco (sempre)
             try:
                 dev.ativo = is_online
                 db.commit()
@@ -96,4 +85,4 @@ async def ping_devices():
                 db.rollback()
 
         db.close()
-        await asyncio.sleep(30)  # repete a cada 30 segundos
+        await asyncio.sleep(30)

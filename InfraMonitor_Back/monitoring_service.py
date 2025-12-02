@@ -11,10 +11,6 @@ from domain.alerts import alerts_repository
 from domain.alerts.alerts_repository import create_alert
 from domain.logs.logs_repository import create_log
 
-
-# ==========================================================
-# FUNÇÃO DE PING UNIVERSAL
-# ==========================================================
 def ping_device(ip: str) -> bool:
     param = "-n" if platform.system().lower() == "windows" else "-c"
 
@@ -31,12 +27,7 @@ def ping_device(ip: str) -> bool:
     except Exception:
         return False
 
-
-# ==========================================================
-# GERAR ALERTA
-# ==========================================================
 def create_alert_sync(db, device_id: int, message: str, tipo: str = "ping"):
-    # repository expects a dict
     return create_alert(db, {
         "device_id": device_id,
         "tipo": tipo,
@@ -44,10 +35,6 @@ def create_alert_sync(db, device_id: int, message: str, tipo: str = "ping"):
         "data_hora": datetime.now(timezone.utc),
     })
 
-
-# ==========================================================
-# GERAR LOG
-# ==========================================================
 def create_log_sync(db, tipo: str, evento: str, device_id: int | None = None):
     return create_log(db, {
         "evento": evento,
@@ -56,10 +43,6 @@ def create_log_sync(db, tipo: str, evento: str, device_id: int | None = None):
         "data_hora": datetime.now(timezone.utc),
     })
 
-
-# ==========================================================
-# COLETAR MÉTRICAS + REGRAS DE NEGÓCIO
-# ==========================================================
 def collect_metrics_sync(db, device: Device, state: dict):
     """Collect a ping metric and apply stateful rules.
 
@@ -67,7 +50,6 @@ def collect_metrics_sync(db, device: Device, state: dict):
     """
     status = ping_device(device.ip)
 
-    # Registrar métrica (valor: 1.0=online, 0.0=offline)
     try:
         create_metric(db, {
             "device_id": device.id,
@@ -78,18 +60,12 @@ def collect_metrics_sync(db, device: Device, state: dict):
     except Exception:
         pass
 
-    # Note: do NOT create a log for every metric collection to avoid noisy logs.
-    # Logs will be created only on transition events (offline after threshold, and resume).
-
-    # State initialization
     fail_count = state.get("fail_count", 0)
 
     if status:
-        # reset failure counter
         if fail_count != 0:
             state["fail_count"] = 0
 
-        # If there is an open offline alert, resolve it (C)
         try:
             alerts = alerts_repository.get_alerts_by_device(db, device.id)
             for a in alerts:
@@ -105,7 +81,6 @@ def collect_metrics_sync(db, device: Device, state: dict):
         except Exception:
             pass
 
-        # If device was marked inactive, mark it active (C)
         if not device.ativo:
             try:
                 device.ativo = True
@@ -115,14 +90,11 @@ def collect_metrics_sync(db, device: Device, state: dict):
                 db.rollback()
 
     else:
-        # failed ping: increment counter and only create alert after threshold (B)
         fail_count += 1
         state["fail_count"] = fail_count
 
         if fail_count >= 3:
-            # create offline alert only if there is no open one (A)
             try:
-                # check if an open offline alert already exists for this device
                 existing_offline = None
                 try:
                     alerts = alerts_repository.get_alerts_by_device(db, device.id)
@@ -141,7 +113,6 @@ def collect_metrics_sync(db, device: Device, state: dict):
                         "data_hora": datetime.now(timezone.utc),
                     })
 
-                    # single log for the offline transition
                     try:
                         create_log_sync(db, "warning", f"Dispositivo {device.hostname} identificado como offline: alerta {created.id} gerado", device.id)
                     except Exception:
@@ -149,7 +120,6 @@ def collect_metrics_sync(db, device: Device, state: dict):
             except Exception:
                 pass
 
-            # mark device as inactive if it was active
             if device.ativo:
                 try:
                     device.ativo = False
@@ -158,12 +128,7 @@ def collect_metrics_sync(db, device: Device, state: dict):
                 except Exception:
                     db.rollback()
 
-
-# ==========================================================
-# LOOP CONTÍNUO DE MONITORAMENTO
-# ==========================================================
 def monitoring_loop_sync(interval=30):
-    # per-device transient state
     device_state: dict[int, dict] = {}
 
     while True:
@@ -180,5 +145,4 @@ def monitoring_loop_sync(interval=30):
 
 
 def start_background_monitoring(interval=30):
-    # Run the blocking monitoring loop in a background thread so it doesn't block the event loop
     asyncio.create_task(asyncio.to_thread(monitoring_loop_sync, interval))

@@ -1,15 +1,8 @@
-// ===============================
-// DEVICES CRUD + MODAL CONTROLS
-// ===============================
-
-// ---------- MODAL CONTROLS ----------
-
 function openModal(device = null) {
   const modal = document.getElementById("modal");
   modal.classList.remove("hidden");
   modal.classList.add("flex");
 
-  // Se estiver editando
   if (device) {
     document.getElementById("modalTitle").innerText = "Editar Device";
     document.getElementById("deviceId").value = device.id;
@@ -17,7 +10,6 @@ function openModal(device = null) {
     document.getElementById("ip").value = device.ip;
     document.getElementById("tipo").value = device.tipo || "";
   } else {
-    // Criar novo
     document.getElementById("modalTitle").innerText = "Novo Device";
     document.getElementById("deviceId").value = "";
     document.getElementById("hostname").value = "";
@@ -31,12 +23,6 @@ function closeModal() {
   modal.classList.add("hidden");
   modal.classList.remove("flex");
 }
-
-
-
-// ===============================
-// LISTAR DEVICES
-// ===============================
 
 async function loadDevices() {
   try {
@@ -83,31 +69,13 @@ async function loadDevices() {
   }
 }
 
-
-
-// ===============================
-// VER DETALHES (REDIRECIONA)
-// ===============================
-
 function viewDevice(id) {
   window.location.href = `device_detail.html?id=${id}`;
 }
 
-
-
-// ===============================
-// EDITAR (abre modal preenchido)
-// ===============================
-
 function editDevice(device) {
   openModal(device);
 }
-
-
-
-// ===============================
-// SALVAR (CREATE + UPDATE)
-// ===============================
 
 async function saveDevice() {
   const id = document.getElementById("deviceId").value;
@@ -124,10 +92,8 @@ async function saveDevice() {
 
   try {
     if (id) {
-      // Atualizar
       await apiPut(`/devices/${id}`, payload);
     } else {
-      // Criar
       await apiPost("/devices", payload);
     }
 
@@ -137,12 +103,6 @@ async function saveDevice() {
     alert("Erro ao salvar: " + err.message);
   }
 }
-
-
-
-// ===============================
-// EXCLUIR
-// ===============================
 
 async function deleteDevice(id) {
   if (!confirm("Tem certeza que deseja excluir este device?")) return;

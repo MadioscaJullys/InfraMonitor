@@ -8,7 +8,7 @@ class Metric(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     device_id = Column(Integer, ForeignKey("devices.id"), nullable=False)
-    tipo = Column(String(50), nullable=False)  # ex: ping, cpu, memória
+    tipo = Column(String(50), nullable=False)
     valor = Column(Float, nullable=False)
     data_hora = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 

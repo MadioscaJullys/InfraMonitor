@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>InfraMonitor - Dispositivos</title>
 
-  <!-- TailwindCSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
@@ -32,7 +31,6 @@
 
 <body class="bg-gray-100 min-h-screen flex">
 
-  <!-- SIDEBAR -->
   <aside class="sidebar w-64 bg-white shadow-lg h-screen p-5 space-y-4">
     <h1 class="text-2xl font-bold text-blue-700">InfraMonitor</h1>
 
@@ -50,7 +48,6 @@
     </button>
   </aside>
 
-  <!-- MAIN CONTENT -->
   <main class="main-content flex-1 p-8">
 
     <header class="flex justify-between items-center mb-6">
@@ -61,7 +58,6 @@
       </button>
     </header>
 
-    <!-- TABLE -->
     <div class="bg-white p-6 rounded-xl shadow overflow-x-auto">
 
       <table class="w-full text-left border-collapse">
@@ -76,7 +72,6 @@
           </tr>
         </thead>
         <tbody id="devicesTable" class="text-gray-700">
-          <!-- conteúdo dinâmico -->
         </tbody>
       </table>
 
@@ -84,7 +79,6 @@
 
   </main>
 
-  <!-- MODAL (Create/Edit Device) -->
   <div id="modal" class="fixed inset-0 bg-black/40 hidden items-center justify-center">
     <div class="bg-white w-full max-w-md p-8 rounded-xl shadow-xl">
       
@@ -126,7 +120,6 @@
     </div>
   </div>
 
-  <!-- SCRIPTS -->
   <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/devices.js"></script>
@@ -157,7 +150,6 @@
 
     loadDevices();
     
-      // Atualiza automaticamente a página a cada 60 segundos
       setInterval(() => {
         if (typeof loadDevices === 'function') { loadDevices(); return; }
         location.reload();

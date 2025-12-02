@@ -13,7 +13,6 @@ def create_log(log: logs_schema.LogCreate, db: Session = Depends(get_db)):
 @router.get("/", response_model=list[logs_schema.LogResponse])
 def list_logs(db: Session = Depends(get_db)):
     logs = logs_service.list_logs(db)
-    # Ensure datetimes are timezone-aware (UTC) so JSON serialization includes offset.
     for l in logs:
         try:
             if l.data_hora and l.data_hora.tzinfo is None:

@@ -1,10 +1,5 @@
-// ===============================
-// DASHBOARD LOADING
-// ===============================
-
 async function loadDashboard() {
   try {
-    // ---- DEVICES ----
     const devices = await apiGet("/devices");
     document.getElementById("totalDevices").innerText = devices.length;
 
@@ -14,9 +9,7 @@ async function loadDashboard() {
     document.getElementById("onlineDevices").innerText = online;
     document.getElementById("offlineDevices").innerText = offline;
 
-    // ---- LATEST ALERTS ----
     const alerts = await apiGet("/alerts");
-    // Backend returns alerts ordered by newest first; take the first 5
     const lastAlerts = alerts.slice(0, 5);
 
     const alertsList = document.getElementById("latestAlerts");
@@ -33,9 +26,7 @@ async function loadDashboard() {
       `)
       .join("");
 
-    // ---- LATEST LOGS ----
     const logs = await apiGet("/logs");
-    // Backend returns logs ordered by newest first; take the first 5
     const lastLogs = logs.slice(0, 5);
 
     const logsList = document.getElementById("latestLogs");

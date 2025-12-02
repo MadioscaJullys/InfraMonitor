@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>InfraMonitor - Detalhes do Dispositivo</title>
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
@@ -29,7 +28,6 @@
 
 <body class="bg-gray-100 min-h-screen flex">
 
-  <!-- SIDEBAR -->
   <aside class="sidebar w-64 bg-white shadow-lg h-screen p-5 space-y-4">
     <h1 class="text-2xl font-bold text-blue-700">InfraMonitor</h1>
 
@@ -47,7 +45,6 @@
     </button>
   </aside>
 
-  <!-- MAIN CONTENT -->
   <main class="main-content flex-1 p-8">
 
     <a href="devices.html" class="text-blue-600 underline hover:text-blue-800">
@@ -58,13 +55,11 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
 
-      <!-- INFO -->
       <div class="bg-white p-6 rounded-xl shadow">
         <h3 class="text-xl font-semibold mb-3">Informações</h3>
         <div id="devInfo" class="text-gray-700 space-y-1"></div>
       </div>
 
-      <!-- METRICS -->
       <div class="bg-white p-6 rounded-xl shadow">
         <h3 class="text-xl font-semibold mb-3">Últimas Métricas</h3>
         <ul id="metricsList" class="text-gray-700 space-y-1"></ul>
@@ -74,12 +69,10 @@
 
   </main>
 
-  <!-- SCRIPTS -->
   <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
 
   <script>
-    // Proteger página
     if (!isAuthenticated()) {
       window.location.href = "index.html";
     }
@@ -114,7 +107,6 @@
           }</p>
         `;
 
-        // backend exposes metrics under /api/metrics/device/{id}
         const metrics = await apiGet(`/metrics/device/${id}`);
 
         const list = document.getElementById("metricsList");
@@ -139,7 +131,6 @@
 
     loadDeviceDetail();
 
-      // Atualiza automaticamente a página a cada 60 segundos
       setInterval(() => {
         if (typeof loadDeviceDetail === 'function') { loadDeviceDetail(); return; }
         location.reload();

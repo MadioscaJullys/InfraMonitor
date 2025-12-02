@@ -1,19 +1,10 @@
-// ===============================
-// API CORE
-// ===============================
-
-// URL base do backend (usamos o prefixo /api porque o backend serve o frontend em /)
 const API_URL = "http://127.0.0.1:8000/api";
 
-// Pega token salvo
 function getToken() {
   return localStorage.getItem("token");
 }
 
-// GET genérico
 async function apiGet(path) {
-  // Normalize path: ensure collection endpoints end with '/'.
-  // If there's a query string, normalize the path part only.
   let p = path;
   if (p.includes('?')) {
     const [base, qs] = p.split('?');
@@ -43,9 +34,7 @@ async function apiGet(path) {
   return await res.json();
 }
 
-// POST genérico
 async function apiPost(path, body) {
-  // POST to collections should include trailing slash
   let p = path;
   const last = p.split('/').filter(Boolean).slice(-1)[0];
   if (!p.endsWith('/') && last && isNaN(Number(last))) {
@@ -69,9 +58,7 @@ async function apiPost(path, body) {
   return await res.json();
 }
 
-// PUT genérico
 async function apiPut(path, body) {
-  // Normalize path similarly to GET/POST: append trailing slash for non-numeric final segment
   let p = path;
   const last = p.split('/').filter(Boolean).slice(-1)[0];
   if (!p.endsWith('/') && last && isNaN(Number(last))) {
@@ -88,7 +75,6 @@ async function apiPut(path, body) {
   });
 
   if (!res.ok) {
-    // Try to extract detailed error from JSON, otherwise fallback to text
     const errBody = await res.text().catch(() => null);
     let detail = "Erro na requisição PUT";
     try {
@@ -103,7 +89,6 @@ async function apiPut(path, body) {
   return await res.json();
 }
 
-// DELETE genérico
 async function apiDelete(path) {
   const res = await fetch(API_URL + path, {
     method: "DELETE",

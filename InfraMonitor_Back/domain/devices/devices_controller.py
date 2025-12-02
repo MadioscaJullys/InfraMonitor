@@ -26,7 +26,6 @@ def get_device(id: int, db: Session = Depends(get_db)):
 @router.put("/{id}", response_model=devices_schema.DeviceResponse)
 def update_device(id: int, device: devices_schema.DeviceUpdate, db: Session = Depends(get_db)):
     try:
-        # Enviar apenas os campos que foram realmente informados pelo cliente
         return devices_service.update_device(db, id, device.dict(exclude_unset=True))
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))

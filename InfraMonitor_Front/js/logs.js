@@ -1,7 +1,3 @@
-// ===============================
-// LOAD LOGS LIST
-// ===============================
-
 function getLogColor(category) {
   if (!category) return "text-gray-600";
 
@@ -25,7 +21,6 @@ async function loadLogs() {
     tbody.innerHTML = "";
 
     logs.forEach(log => {
-      // Backend log schema uses `tipo` and `evento`.
       const category = log.tipo || log.categoria || "-";
       const message = log.evento || log.mensagem || "-";
       const colorClass = getLogColor(category);

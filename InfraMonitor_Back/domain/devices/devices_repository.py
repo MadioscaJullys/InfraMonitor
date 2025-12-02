@@ -37,7 +37,6 @@ def delete_device(db: Session, id: int):
     device = get_device_by_id(db, id)
     if not device:
         return False
-    # Remove dependent records that reference this device to avoid FK violations.
     try:
         db.query(Alert).filter(Alert.device_id == id).delete(synchronize_session=False)
         db.query(EventLog).filter(EventLog.device_id == id).delete(synchronize_session=False)
@@ -51,14 +50,10 @@ def delete_device(db: Session, id: int):
     db.delete(device)
     db.commit()
 
-    # After deleting rows, reset the Postgres sequence so new inserts use max(id)+1.
-    # This avoids gaps when you want the serial to continue from the current max.
     try:
         db.execute(text("SELECT setval(pg_get_serial_sequence('devices','id'), COALESCE((SELECT MAX(id) FROM devices), 0));"))
         db.commit()
     except Exception:
-        # If the DB doesn't support sequences (e.g., SQLite) or the command fails,
-        # ignore the error and keep application behavior unchanged.
         db.rollback()
 
     return True

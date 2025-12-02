@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>InfraMonitor - Logs</title>
 
-  <!-- TailwindCSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
@@ -22,7 +21,6 @@
 
 <body class="bg-gray-100 min-h-screen flex">
 
-  <!-- SIDEBAR -->
   <aside class="sidebar w-64 bg-white shadow-lg h-screen p-5 space-y-4">
     <h1 class="text-2xl font-bold text-blue-700">InfraMonitor</h1>
 
@@ -40,14 +38,12 @@
     </button>
   </aside>
 
-  <!-- MAIN CONTENT -->
   <main class="main-content flex-1 p-8">
 
     <h2 class="text-3xl font-bold mb-6">Logs do Sistema</h2>
 
     <div class="bg-white p-6 rounded-xl shadow">
 
-      <!-- TABLE -->
       <table class="w-full text-left border-collapse">
         <thead>
           <tr class="border-b bg-gray-50 text-gray-600">
@@ -59,7 +55,6 @@
         </thead>
 
         <tbody id="logsTable" class="text-gray-700">
-          <!-- preenchido dinamicamente -->
         </tbody>
       </table>
 
@@ -67,7 +62,6 @@
 
   </main>
 
-  <!-- SCRIPTS -->
   <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/logs.js"></script>
@@ -81,7 +75,6 @@
 
     loadLogs();
     
-      // Atualiza automaticamente a página a cada 60 segundos
       setInterval(() => {
         if (typeof loadLogs === 'function') { loadLogs(); return; }
         location.reload();

@@ -6,7 +6,6 @@ def create_user(db: Session, nome: str, email: str, senha: str, role_nome: str |
     if users_repository.get_user_by_email(db, email):
         raise ValueError("E-mail já cadastrado.")
     
-    # Buscar o role pelo nome e obter o ID
     role_id = None
     if role_nome:
         role = roles_repository.get_role_by_name(db, role_nome)

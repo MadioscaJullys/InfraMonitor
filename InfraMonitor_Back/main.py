@@ -44,8 +44,6 @@ app.include_router(networkInterfaces_router, prefix="/api")
 app.include_router(connections_router, prefix="/api")
 app.include_router(actions_router, prefix="/api")
 
-# Serve a interface frontend estática (HTML/JS/CSS).
-# Frontend está em uma pasta sibling `InfraMonitor_Front`.
 FRONT_DIR = Path(__file__).resolve().parent.parent / "InfraMonitor_Front"
 if FRONT_DIR.exists():
     app.mount("/", StaticFiles(directory=str(FRONT_DIR), html=True), name="static")
@@ -57,8 +55,6 @@ def root():
 
 
 if __name__ == "__main__":
-    # Start the Uvicorn server when running `python main.py`.
-    # Provide a helpful message if uvicorn is not installed in the environment.
     try:
         import uvicorn
 
@@ -67,29 +63,15 @@ if __name__ == "__main__":
         print("Uvicorn is required to run the server. Install it with 'poetry add uvicorn' or 'pip install uvicorn'")
 
 
-# Create tables on application startup (development convenience).
-# This will run when the ASGI server triggers FastAPI startup events.
 @app.on_event("startup")
 def on_startup():
     try:
-        # Creates any tables that don't yet exist. Use migrations (Alembic) for production.
         Base.metadata.create_all(bind=engine)
-    except Exception as exc:  # pragma: no cover - runtime DB availability
-        # Print a friendly message; don't crash import-time operations.
+    except Exception as exc:
         print(f"Warning: could not create tables on startup: {exc}")
 
 
 @app.on_event("startup")
 async def start_monitor():
-    # Start ping devices background task only when explicitly enabled.
     if settings.ENABLE_MONITORING:
-        # Start the new synchronous monitoring loop in a background thread
         monitoring_service.start_background_monitoring()
-
-# NOTE: `monitoring_loop` uses the FastAPI `get_db` dependency which is a
-# synchronous generator in `database.py`. That caused a runtime TypeError when
-# used as an async context manager. The project already runs `ping_devices()`
-# (in `core.monitor`) which performs pinging using the synchronous session.
-# To avoid startup crashes, we do not start `monitoring_loop` here. If you
-# later refactor `get_db` to provide an async session, re-enable this startup
-# task.

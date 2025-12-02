@@ -12,7 +12,6 @@ class DeviceBase(BaseModel):
 class DeviceCreate(DeviceBase):
     pass
 
-# Para updates parciais: todos os campos são opcionais aqui.
 class DeviceUpdate(BaseModel):
     hostname: Optional[str] = None
     ip: Optional[IPvAnyAddress] = None

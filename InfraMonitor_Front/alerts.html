@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>InfraMonitor - Alertas</title>
 
-  <!-- TailwindCSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
@@ -22,7 +21,6 @@
 
 <body class="bg-gray-100 min-h-screen flex">
 
-  <!-- SIDEBAR -->
   <aside class="sidebar w-64 bg-white shadow-lg h-screen p-5 space-y-4">
     <h1 class="text-2xl font-bold text-blue-700">InfraMonitor</h1>
 
@@ -40,13 +38,11 @@
     </button>
   </aside>
 
-  <!-- MAIN CONTENT -->
   <main class="main-content flex-1 p-8">
 
     <h2 class="text-3xl font-bold mb-6">Alertas</h2>
 
     <div class="bg-white p-6 rounded-xl shadow">
-      <!-- Tabs: Abertos / Histórico -->
       <div class="flex items-center justify-between mb-4">
         <div class="space-x-2">
           <button id="tabOpen" class="px-4 py-2 bg-blue-600 text-white rounded">Abertos</button>
@@ -67,7 +63,6 @@
         </thead>
 
         <tbody id="alertsTable" class="text-gray-700">
-          <!-- preenchido dinamicamente -->
         </tbody>
       </table>
       <div id="alertsPager" class="mt-3"></div>
@@ -76,7 +71,6 @@
 
   </main>
 
-  <!-- SCRIPTS -->
   <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/alerts.js"></script>
@@ -88,9 +82,6 @@
 
     document.getElementById("logoutBtn").onclick = () => logout();
 
-    // initialization moved to `alerts.js` to ensure handlers exist
-    
-      // Atualiza automaticamente a página a cada 60 segundos
       setInterval(() => {
         if (typeof loadAlerts === 'function') { loadAlerts(); return; }
         location.reload();

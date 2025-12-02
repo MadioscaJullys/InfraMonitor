@@ -1,12 +1,7 @@
-// ===============================
-// LOAD ALERTS LIST (with status filtering)
-// ===============================
-
 let currentAlertStatus = 'aberto';
 
 function switchTab(status) {
   currentAlertStatus = status;
-  // Toggle button styles
   const openBtn = document.getElementById('tabOpen');
   const histBtn = document.getElementById('tabHistory');
   if (status === 'aberto') {
@@ -23,7 +18,6 @@ function switchTab(status) {
   loadAlerts(status);
 }
 
-// Attach tab button handlers on DOM ready and perform initial load
 function setupTabsAndLoad() {
   try {
     const openBtn = document.getElementById('tabOpen');
@@ -33,11 +27,9 @@ function setupTabsAndLoad() {
   } catch (e) {
     console.error('Error setting up tab handlers', e);
   }
-  // initial load
   loadAlerts('aberto', 0);
 }
 
-// If DOM already loaded, run immediately; otherwise wait for event
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', setupTabsAndLoad);
 } else {
@@ -54,11 +46,9 @@ async function loadAlerts(status = 'aberto', offset = 0) {
 
     const filtered = alerts.filter(a => (a.status || '').toLowerCase() === (status || '').toLowerCase());
 
-    // Update counter and pager
     const countEl = document.getElementById('alertsCount');
     if (countEl) countEl.innerText = `${filtered.length} registros`;
 
-    // Render pager
     const pager = document.getElementById('alertsPager');
     if (pager) {
       pager.innerHTML = `
@@ -69,14 +59,11 @@ async function loadAlerts(status = 'aberto', offset = 0) {
       if (filtered.length===limit) document.getElementById('nextPage').onclick = () => loadAlerts(status, offset + limit);
     }
 
-    // Render rows
     filtered.forEach(a => {
-      // normalize message: avoid literal 'undefined' string coming from DB or backend
       let message = a.mensagem;
       if (!message || String(message).trim().toLowerCase() === 'undefined') message = a.message;
       if (!message || String(message).trim().toLowerCase() === 'undefined') message = '-';
 
-      // If alert is resolved, disable the resolver button
       const resolverBtn = (a.status === 'aberto')
         ? `<button class="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700" onclick="resolveAlert(${a.id})">Resolver</button>`
         : `<button class="px-3 py-1 bg-gray-300 text-gray-600 rounded" disabled>Resolvido</button>`;
@@ -98,20 +85,12 @@ async function loadAlerts(status = 'aberto', offset = 0) {
   }
 }
 
-
-
-// ===============================
-// RESOLVE ALERT (Opcional, depende do backend)
-// ===============================
-
 async function resolveAlert(id) {
   if (!confirm("Marcar este alerta como resolvido?")) return;
   try {
     console.debug("Resolving alert", id);
-    // Use the backend's status string 'resolvido' to mark the alert as resolved
     const updated = await apiPut(`/alerts/${id}/resolvido`, {});
 
-    // Optimistically remove the row from the table if update succeeded
     try {
       const tbody = document.getElementById('alertsTable');
       if (tbody) {
@@ -124,10 +103,8 @@ async function resolveAlert(id) {
           }
         }
       }
-      // reload current tab to ensure correct state
       loadAlerts(currentAlertStatus);
     } catch (e) {
-      // fallback: reload list
       loadAlerts(currentAlertStatus);
     }
 

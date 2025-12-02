@@ -1,10 +1,5 @@
-// ===============================
-// LOAD ACTION HISTORY
-// ===============================
-
 async function loadActions() {
   try {
-    // Ajuste aqui caso sua rota tenha outro nome:
     const actions = await apiGet("/actions");
 
     const tbody = document.getElementById("actionsTable");

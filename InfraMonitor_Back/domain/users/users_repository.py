@@ -39,7 +39,6 @@ def delete_user(db: Session, id: int):
     db.delete(user)
     db.commit()
 
-    # Reset sequence for Postgres to avoid gaps on next insert
     try:
         db.execute(text("SELECT setval(pg_get_serial_sequence('users','id'), COALESCE((SELECT MAX(id) FROM users), 0));"))
         db.commit()
